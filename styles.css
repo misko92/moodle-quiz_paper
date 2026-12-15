@@ -1,0 +1,127 @@
+/* Paper quiz: print sheets. */
+.quiz-paper-print .quiz-paper-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #000;
+    margin-bottom: .5rem;
+}
+
+.quiz-paper-print .quiz-paper-head h2 {
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+.quiz-paper-print .quiz-paper-versioncode {
+    font-size: 1.4rem;
+    font-weight: bold;
+    border: 2px solid #000;
+    padding: 0 .5rem;
+}
+
+.quiz-paper-print .quiz-paper-fields {
+    display: flex;
+    gap: 2rem;
+    margin: 1rem 0;
+}
+
+.quiz-paper-print .quiz-paper-question .que {
+    display: block;
+    margin: 0 0 1rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.quiz-paper-print .que .info {
+    float: none;
+    width: auto;
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.quiz-paper-print .que .info .badge,
+.quiz-paper-print .activity-navigation,
+.quiz-paper-print #sticky-footer,
+.quiz-paper-print .que .info .state,
+.quiz-paper-print .que .info .questionflag,
+.quiz-paper-print .que .info .editquestion,
+.quiz-paper-print .que .im-controls,
+.quiz-paper-print .que .validationerror {
+    display: none;
+}
+
+.quiz-paper-print .que .content {
+    margin: 0;
+}
+
+.quiz-paper-print .que .formulation {
+    background: none;
+    border: 0;
+    color: inherit;
+    padding: .25rem 0;
+}
+
+.quiz-paper-print .que input[type="text"] {
+    min-width: 8em;
+    border: 1px solid #000;
+    background: #fff;
+}
+
+.quiz-paper-print .quiz-paper-key td:first-child {
+    width: 3em;
+    font-weight: bold;
+}
+
+@media print {
+    .quiz-paper-print .quiz-paper-newpage {
+        break-before: page;
+        page-break-before: always;
+    }
+
+    .quiz-paper-print #page,
+    .quiz-paper-print #page-wrapper {
+        margin: 0;
+        padding: 0;
+    }
+}
+
+/* Paper quiz: entry form. */
+.quiz-paper-enter .quiz-paper-lettergrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: .5rem 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.quiz-paper-enter .quiz-paper-lettercell {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.quiz-paper-enter .quiz-paper-qnum {
+    min-width: 2.5em;
+    text-align: right;
+    font-weight: bold;
+    margin: 0;
+}
+
+.quiz-paper-enter .quiz-paper-letter {
+    text-transform: uppercase;
+    width: auto;
+}
+
+.quiz-paper-enter .que .im-controls,
+.quiz-paper-enter .que .info .questionflag {
+    display: none;
+}
+
+.quiz-paper-entries .quiz-paper-answerlist {
+    columns: 3;
+    margin: .25rem 0 0;
+}
