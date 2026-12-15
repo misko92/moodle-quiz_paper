@@ -10,7 +10,7 @@
 
 .quiz-paper-print .quiz-paper-sheet {
     max-width: 19cm;
-    font-size: 11pt;
+    font-size: .917rem;
     line-height: 1.35;
 }
 
@@ -35,12 +35,12 @@
 }
 
 .quiz-paper-print .quiz-paper-context {
-    font-size: 9pt;
+    font-size: .75rem;
     color: #444;
 }
 
 .quiz-paper-print .quiz-paper-head h2 {
-    font-size: 15pt;
+    font-size: 1.25rem;
     font-weight: bold;
     margin: 0;
 }
@@ -57,14 +57,14 @@
 }
 
 .quiz-paper-print .quiz-paper-versionword {
-    font-size: 7pt;
+    font-size: .583rem;
     text-transform: uppercase;
     letter-spacing: .08em;
     padding-top: .15rem;
 }
 
 .quiz-paper-print .quiz-paper-versionletter {
-    font-size: 22pt;
+    font-size: 1.833rem;
     font-weight: bold;
 }
 
@@ -129,7 +129,7 @@
     grid-column: 2;
     grid-row: 1;
     justify-self: end;
-    font-size: 9pt;
+    font-size: .75rem;
     color: #444;
     position: relative;
     z-index: 1;
@@ -270,7 +270,7 @@
 }
 
 .quiz-paper-print .quiz-paper-blanklabel {
-    font-size: 8pt;
+    font-size: .667rem;
     font-weight: bold;
     color: #333;
     position: absolute;
@@ -298,7 +298,7 @@
 }
 
 .quiz-paper-print .quiz-paper-choices {
-    font-size: 10pt;
+    font-size: .833rem;
 }
 
 .quiz-paper-print .que .formulaspart {
@@ -318,7 +318,7 @@
 
 /* Answer sheet. */
 .quiz-paper-print .quiz-paper-answersheet h3 {
-    font-size: 12pt;
+    font-size: 1rem;
     font-weight: bold;
     margin: .8rem 0 .4rem;
 }
@@ -351,11 +351,11 @@
     height: 1.45em;
     border: 1px solid #000;
     border-radius: 50%;
-    font-size: 8pt;
+    font-size: .667rem;
 }
 
 .quiz-paper-print .quiz-paper-note {
-    font-size: 8pt;
+    font-size: .667rem;
     color: #444;
     margin-left: .3rem;
 }
@@ -391,7 +391,7 @@
 
 .quiz-paper-print .quiz-paper-boxlabel {
     font-weight: bold;
-    font-size: 9pt;
+    font-size: .75rem;
 }
 
 /* Answer key. */
