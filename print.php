@@ -83,6 +83,10 @@ $backurl = new moodle_url('/mod/quiz/report.php', ['id' => $cmid, 'mode' => 'pap
 
 echo $OUTPUT->header();
 
+// The page is a preview of paper, so it is always shown in light mode, whatever the user's colour mode.
+echo html_writer::script("document.documentElement.setAttribute('data-colourmode', 'light');" .
+    "document.documentElement.setAttribute('data-bs-theme', 'light');");
+
 // Toolbar: print, back, and the layout choices.
 $toolbar = html_writer::tag(
     'button',

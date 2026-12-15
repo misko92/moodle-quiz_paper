@@ -24,6 +24,15 @@
     display: none;
 }
 
+/* Stay paper-coloured even when the site is in dark mode. */
+[data-bs-theme] .quiz-paper-print .que .formulation,
+[data-bs-theme] .quiz-paper-print .que .formulation .qtext,
+[data-bs-theme] .quiz-paper-print .que .formulation .answer {
+    background: none;
+    border: 0;
+    color: #000;
+}
+
 /* Header block. */
 .quiz-paper-print .quiz-paper-head {
     display: flex;
