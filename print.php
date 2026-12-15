@@ -151,6 +151,8 @@ foreach ($versions as $version) {
     $css .= "@page paper{$version->code} { @bottom-left { content: {$footer}; font: 9pt sans-serif; color: #555; } }\n" .
         ".quiz-paper-print .quiz-paper-sheet.version-{$version->code} { page: paper{$version->code}; }\n";
 }
+// Whatever comes before the first sheet shares its page, or the browser starts with a blank one.
+$css .= ".quiz-paper-print { page: paper" . reset($versions)->code . "; }\n";
 echo html_writer::tag('style', $css);
 
 $options = new question_display_options();
