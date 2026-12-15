@@ -27,6 +27,7 @@ require_once($CFG->dirroot . '/mod/quiz/locallib.php');
 
 use mod_quiz\quiz_settings;
 use quiz_paper\manager;
+use quiz_paper\sheet;
 
 $cmid = required_param('id', PARAM_INT);
 $userid = optional_param('userid', 0, PARAM_INT);
@@ -280,7 +281,8 @@ if ($renderslots) {
     $options->correctness = question_display_options::HIDDEN;
     $options->context = $context;
     foreach ($renderslots as $info) {
-        echo html_writer::div($quba->render_question($info->slot, $options, $info->number), 'quiz-paper-renderq');
+        [$html] = sheet::blanks($quba->render_question($info->slot, $options, $info->number), false);
+        echo html_writer::div($html, 'quiz-paper-renderq');
     }
 }
 

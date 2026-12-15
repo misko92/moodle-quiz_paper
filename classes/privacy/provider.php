@@ -34,7 +34,8 @@ use core_privacy\local\request\writer;
 class provider implements
     \core_privacy\local\metadata\provider,
     \core_privacy\local\request\core_userlist_provider,
-    \core_privacy\local\request\plugin\provider {
+    \core_privacy\local\request\plugin\provider,
+    \core_privacy\local\request\user_preference_provider {
     /**
      * Describe stored data.
      *
@@ -49,7 +50,35 @@ class provider implements
             'enteredby' => 'privacy:metadata:quiz_paper_entry:enteredby',
             'timecreated' => 'privacy:metadata:quiz_paper_entry:timecreated',
         ], 'privacy:metadata:quiz_paper_entry');
+        $collection->add_user_preference('quiz_paper_sheet', 'privacy:metadata:preference:sheet');
+        $collection->add_user_preference('quiz_paper_work', 'privacy:metadata:preference:work');
         return $collection;
+    }
+
+    /**
+     * Export the user's print layout choices.
+     *
+     * @param int $userid
+     */
+    public static function export_user_preferences(int $userid) {
+        $sheet = get_user_preferences('quiz_paper_sheet', null, $userid);
+        if ($sheet !== null) {
+            \core_privacy\local\request\writer::export_user_preference(
+                'quiz_paper',
+                'quiz_paper_sheet',
+                $sheet ? get_string('yes') : get_string('no'),
+                get_string('privacy:metadata:preference:sheet', 'quiz_paper')
+            );
+        }
+        $work = get_user_preferences('quiz_paper_work', null, $userid);
+        if ($work !== null) {
+            \core_privacy\local\request\writer::export_user_preference(
+                'quiz_paper',
+                'quiz_paper_work',
+                $work,
+                get_string('privacy:metadata:preference:work', 'quiz_paper')
+            );
+        }
     }
 
     /**
